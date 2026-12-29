@@ -9,6 +9,5 @@ Add ?preview to the address to test the midnight celebration.
 Import this repository in Vercel or Netlify. There is no build command; publish the root folder.
 
 ## Before launch
-- Add your contact details in the footer of index.html.
 - Ask a fluent speaker to check the Chichewa in js/wishes.js.
 - Test download and WhatsApp sharing on a real Android phone and an iPhone.

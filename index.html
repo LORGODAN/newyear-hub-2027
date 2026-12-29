@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NewYear Hub 2027 — Celebrate. Reflect. Dream. Achieve.</title>
+  <meta name="description" content="Count down to 2027, send personalised wishes, reflect on 2026 and set your goals. Made in Malawi by Lormak Technologies.">
+  <meta property="og:title" content="NewYear Hub 2027">
+  <meta property="og:description" content="Celebrate. Reflect. Dream. Achieve.">
+  <meta name="theme-color" content="#101014">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="logo" href="#home">NewYear Hub <span>2027</span></a>
+    <button id="menuBtn" class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav id="menu">
+      <a href="#home">Home</a>
+      <a href="#wishes">Wishes</a>
+      <a href="#review">Year Review</a>
+      <a href="#goals">Goals</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="slides" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <p class="eyebrow">A new beginning</p>
+      <h1>2027</h1>
+      <p class="tagline">Celebrate. Reflect. Dream. Achieve.</p>
+      <a id="caption" class="caption" href="#wishes">Celebrate: send a wish →</a>
+      <div id="countdown" class="countdown" role="timer">
+        <div><b id="days">00</b><small>Days</small></div>
+        <div><b id="hours">00</b><small>Hours</small></div>
+        <div><b id="minutes">00</b><small>Minutes</small></div>
+        <div><b id="seconds">00</b><small>Seconds</small></div>
+      </div>
+      <p id="celebrate" class="celebrate" hidden>🎉 Happy New Year 2027!</p>
+      <div class="actions">
+        <a class="btn" href="#explore">Explore now</a>
+        <button class="btn ghost" id="shareSite">Share the celebration</button>
+      </div>
+    </section>
+
+    <section id="explore">
+      <h2>Explore</h2>
+      <div class="grid">
+        <a class="card" href="#home"><em>01</em><h3>Countdown</h3><p>Watch the seconds to midnight, in your own time zone.</p></a>
+        <a class="card" href="#wishes"><em>02</em><h3>Wishes Generator</h3><p>Make a personalised card and send it.</p></a>
+        <a class="card" href="#review"><em>03</em><h3>My 2026 in Review</h3><p>Turn your memories and lessons into a poster.</p></a>
+        <a class="card" href="#goals"><em>04</em><h3>2027 Goals Planner</h3><p>Write your goals and download the sheet.</p></a>
+      </div>
+    </section>
+
+    <section id="featured">
+      <h2>Featured wishes</h2>
+      <p class="hint">Tap one to put it on your card.</p>
+      <div class="grid">
+        <button class="card quote">May 2027 bring you good health, peace and many reasons to smile.</button>
+        <button class="card quote">New year, new doors. May the right ones open for you.</button>
+        <button class="card quote">May your work in 2027 bear fruit, and your home be full of joy.</button>
+      </div>
+    </section>
+
+    <section id="wishes">
+      <h2>Create your greeting</h2>
+      <div class="split">
+        <form id="wishForm">
+          <label>Language
+            <select id="lang"><option value="en">English</option><option value="ny">Chichewa</option></select>
+          </label>
+          <label>Your name <input id="from" maxlength="30" placeholder="e.g. Chikondi"></label>
+          <label>Recipient's name <input id="to" maxlength="30" placeholder="e.g. Mum"></label>
+          <label>Category
+            <select id="category">
+              <option value="family">Family</option>
+              <option value="friends">Friends</option>
+              <option value="romantic">Romantic</option>
+              <option value="business">Business and customers</option>
+              <option value="church">Church and religious</option>
+              <option value="general">General greetings</option>
+            </select>
+          </label>
+          <label>Card template
+            <select id="template">
+              <option value="gold">Midnight Gold</option>
+              <option value="sunset">Orange Sunset</option>
+              <option value="ivory">Ivory and Gold</option>
+            </select>
+          </label>
+          <label>Add your photo (optional) <input id="photo" type="file" accept="image/*"></label>
+          <button type="button" class="link" id="removePhoto" hidden>Remove photo</button>
+          <button type="submit" class="btn">Generate greeting</button>
+          <label>Message (you can edit it) <textarea id="message" rows="4" maxlength="240"></textarea></label>
+        </form>
+        <div>
+          <canvas id="wishCanvas" class="preview" width="1080" height="1350" aria-label="Greeting card preview"></canvas>
+          <div class="actions">
+            <button class="btn" id="wishDownload">Download card</button>
+            <button class="btn ghost" id="wishShare">Share on WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="review">
+      <h2>My 2026 Year in Review</h2>
+      <div class="split">
+        <form id="reviewForm">
+          <label>Your name <input id="rName" maxlength="30"></label>
+          <label>Biggest achievement in 2026 <textarea id="r1" rows="2" maxlength="160"></textarea></label>
+          <label>Biggest challenge <textarea id="r2" rows="2" maxlength="160"></textarea></label>
+          <label>A lesson you learned <textarea id="r3" rows="2" maxlength="160"></textarea></label>
+          <label>What you are grateful for <textarea id="r4" rows="2" maxlength="160"></textarea></label>
+          <label>A memory you will never forget <textarea id="r5" rows="2" maxlength="160"></textarea></label>
+          <button type="submit" class="btn">Create my recap</button>
+          <button type="button" class="link" data-clear="reviewForm">Clear my answers</button>
+        </form>
+        <div>
+          <canvas id="reviewCanvas" class="preview" width="1080" height="1620" aria-label="Recap poster preview"></canvas>
+          <div class="actions"><button class="btn" id="reviewDownload">Download poster</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals">
+      <h2>Your 2027. Make it meaningful.</h2>
+      <div class="split">
+        <form id="goalForm">
+          <label>Your name <input id="gName" maxlength="30"></label>
+          <label>Personal goals <textarea id="g1" rows="2" maxlength="160" placeholder="Become a better version of myself"></textarea></label>
+          <label>Education goals <textarea id="g2" rows="2" maxlength="160"></textarea></label>
+          <label>Career goals <textarea id="g3" rows="2" maxlength="160"></textarea></label>
+          <label>Financial goals <textarea id="g4" rows="2" maxlength="160"></textarea></label>
+          <label>Business goals <textarea id="g5" rows="2" maxlength="160"></textarea></label>
+          <label>Habits to develop <textarea id="g6" rows="2" maxlength="160" placeholder="Learn something every day"></textarea></label>
+          <button type="submit" class="btn">Create my plan</button>
+          <button type="button" class="link" data-clear="goalForm">Clear my goals</button>
+        </form>
+        <div>
+          <canvas id="goalCanvas" class="preview" width="1080" height="1620" aria-label="Goal sheet preview"></canvas>
+          <div class="actions">
+            <button class="btn" id="goalPng">Download image</button>
+            <button class="btn ghost" id="goalPdf">Download PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <h3>NewYear Hub 2027</h3>
+    <p>Celebrate. Reflect. Dream. Achieve.</p>
+    <p>A New Year experience created by <strong>Lormak Technologies</strong>.<br>Developer: Lonjezo Makhaula · Version 1.0</p>
+    <p class="hint"><strong>Privacy:</strong> what you type, and any photo you add, is processed in your browser. This site does not send it to us. Drafts are saved on this device only, so clear them if you share it. When you share a card, it goes to the app you choose.</p>
+    <!-- Add your contact here, e.g. <p><a href="mailto:you@example.com">Contact us</a></p> -->
+    <p>© 2026 Lormak Technologies. All rights reserved.</p>
+  </footer>
+
+  <div id="toast" role="status"></div>
+  <script src="js/main.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/wishes.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>
